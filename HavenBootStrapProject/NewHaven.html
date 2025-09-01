@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coffee Haven - Home</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    /* Navbar Custom Style */
+    .navbar {
+      background: #3e2723; /* Coffee brown */
+    }
+    .navbar-brand {
+      font-family: 'Georgia', serif;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #f5f5dc !important; /* Cream color */
+    }
+    .nav-link {
+      color: #f5f5dc !important;
+      font-weight: 500;
+      margin: 0 8px;
+      transition: 0.3s;
+    }
+    .nav-link:hover {
+      color: #ffcc80 !important; /* Light coffee hover */
+    }
+    .btn-order {
+      background: #ffb74d;
+      color: #3e2723;
+      font-weight: 600;
+      border-radius: 20px;
+      padding: 6px 16px;
+      transition: 0.3s;
+    }
+    .btn-order:hover {
+      background: #ff9800;
+      color: white;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1400&q=80') 
+                  no-repeat center center/cover;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5); /* Dark overlay */
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 25px;
+    }
+    .btn-coffee {
+      background: #ffb74d;
+      color: #3e2723;
+      font-weight: 600;
+      padding: 10px 25px;
+      border-radius: 30px;
+      transition: 0.3s;
+    }
+    .btn-coffee:hover {
+      background: #ff9800;
+      color: white;
+    }
+    /* ABOUT US SECTION */
+.about-section {
+  position: relative;
+  background: url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+}
+
+.about-section .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(62, 39, 35, 0.65); /* chocolate overlay */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.about-section .section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #ff9800; /* orange highlight */
+  margin-bottom: 1rem;
+}
+
+.about-section p.lead {
+  font-size: 1.5rem;
+  line-height: 1.8;
+  color: #fff;
+}
+.menu-section {
+  background: #fff8f2; /* soft cream background for menu */
+  padding: 80px 0;
+}
+
+.section-title {
+  font-weight: 700;
+  color: #4b3832; /* chocolate brown */
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+.menu-card {
+  border-radius: 15px;
+  overflow: hidden;
+  transition: transform 0.35s, box-shadow 0.35s;
+  border: 0;
+}
+
+.menu-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(75, 56, 50, 0.25);
+}
+
+.menu-img {
+  height: 220px;
+  object-fit: cover;
+  display: block;
+  width: 100%;
+  transition: transform 0.3s;
+}
+
+.menu-img:hover {
+  transform: scale(1.05);
+}
+
+.item-tag {
+  background: #f0c27b; /* golden tag */
+  color: #4b3832;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.gallery-grid { 
+  display: grid; 
+  grid-template-columns: repeat(4, 1fr); 
+  gap: 16px; 
+}
+.gallery-grid img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+  transition: transform 0.25s, filter 0.25s;
+  cursor: pointer;
+}
+.gallery-grid img:hover {
+  transform: scale(1.05);
+  filter: brightness(0.9);
+}
+
+@media (max-width:992px){
+  .gallery-grid { grid-template-columns: repeat(3,1fr); }
+}
+@media (max-width:768px){
+  .gallery-grid { grid-template-columns: repeat(2,1fr); }
+  .gallery-grid img { height: 180px; }
+}
+
+/* ===== SPECIALS SECTION ===== */
+#specials {
+  background: #f9f3ef; /* हल्का cream-bg, café theme */
+  padding: 80px 0;
+}
+
+#specials .section-title {
+  color: #4b3832; /* chocolate-brown */
+  font-weight: 700;
+  margin-bottom: 18px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+#specials .divider {
+  height: 4px;
+  width: 64px;
+  background: linear-gradient(90deg, #4b3832, #c76f1b); /* brown-orange gradient */
+  border-radius: 4px;
+  margin: 12px auto 30px;
+}
+
+#specials p {
+  color: #777;
+}
+
+/* Menu Cards */
+#specials .menu-card {
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.35s, box-shadow 0.35s;
+  border: none;
+  background: #fff; 
+}
+
+#specials .menu-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 50px rgba(75, 56, 50, 0.3); /* soft chocolate shadow */
+}
+
+#specials .menu-card .menu-img {
+  height: 220px;
+  object-fit: cover;
+  width: 100%;
+  display: block;
+}
+
+#specials .item-tag {
+  background: linear-gradient(90deg, #fff6eb, #f7efe7);
+  color: #4b3832;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+/* Card body texts */
+#specials .menu-card h5 {
+  color: #4b3832;
+  font-weight: 700;
+}
+
+#specials .menu-card p.muted {
+  font-size: 0.85rem;
+  color: #777;
+}
+
+/* Order Button */
+#specials .menu-card .btn-outline-secondary {
+  border-radius: 30px;
+  padding: 5px 14px;
+  font-size: 0.8rem;
+  transition: 0.3s;
+}
+
+#specials .menu-card .btn-outline-secondary:hover {
+  background: #c76f1b; /* orange */
+  border-color: #c76f1b;
+  color: #fff;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  #specials .menu-card .menu-img {
+    height: 180px;
+  }
+}
+
+
+  
+
+/* ===== REVIEWS / TESTIMONIALS ===== */
+.section-title {
+  color: #4b3832;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 2rem;
+}
+
+.divider {
+  height: 4px;
+  width: 80px;
+  background: linear-gradient(90deg, #4b3832, #c76f1b);
+  border-radius: 4px;
+  margin: 12px auto;
+}
+
+.muted {
+  color: #777;
+  font-size: 0.95rem;
+}
+
+/* Horizontal Scroll */
+.reviews-scroll {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding-bottom: 15px;
+  scroll-behavior: smooth;
+}
+
+.reviews-scroll::-webkit-scrollbar {
+  height: 10px;
+}
+
+.reviews-scroll::-webkit-scrollbar-thumb {
+  background: #c76f1b;
+  border-radius: 10px;
+}
+
+.reviews-scroll::-webkit-scrollbar-track {
+  background: #f9f3ef;
+}
+
+/* Review cards */
+.review-card {
+  flex: 0 0 320px;
+  background: #fff;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 15px 40px rgba(75, 56, 50, 0.2);
+  transition: transform 0.35s, box-shadow 0.35s;
+  position: relative;
+}
+
+.review-card::before {
+  content: "“";
+  font-size: 3rem;
+  color: #c76f1b;
+  position: absolute;
+  top: 10px;
+  left: 15px;
+}
+
+.review-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 25px 60px rgba(75, 56, 50, 0.35);
+}
+
+.review-card p {
+  color: #4b3832;
+  font-style: italic;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.review-card strong {
+  display: block;
+  color: #c76f1b;
+  font-weight: 700;
+  text-align: right;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .review-card {
+    flex: 0 0 250px;
+    text-align: center;
+  }
+}
+#order {
+  background: linear-gradient(to right, #f6efe7, #fff1e6);
+}
+#order .card {
+  border-radius: 15px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+#order .card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+#order h2, #order h4 {
+  color: #4b3832;
+  font-weight: 700;
+}
+#order button {
+  background-color: #6e3f2f;
+  border-radius: 30px;
+  padding: 10px 20px;
+  border: none;
+}
+#order button:hover {
+  background-color: #c99a4b;
+  color: #2f1b17;
+}
+
+/* ===== CONTACT SECTION ===== */
+.contact-card {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 25px;
+  padding: 30px;
+  box-shadow: 0 20px 60px rgba(75, 56, 50, 0.2);
+  backdrop-filter: blur(6px);
+}
+
+.contact-card h2 {
+  color: #4b3832;
+  font-weight: 700;
+}
+
+.contact-card .muted {
+  color: #777;
+  font-size: 0.95rem;
+}
+
+.contact-card label {
+  color: #4b3832;
+}
+
+.contact-card input,
+.contact-card textarea {
+  border: 1px solid #c76f1b;
+  padding: 10px 15px;
+  font-size: 1rem;
+}
+
+.contact-card input:focus,
+.contact-card textarea:focus {
+  outline: none;
+  box-shadow: 0 0 8px rgba(199, 111, 27, 0.5);
+  border-color: #c76f1b;
+}
+
+.contact-card button {
+  background: #4b3832;
+  border-radius: 50px;
+  padding: 12px;
+  transition: 0.3s;
+}
+
+.contact-card button:hover {
+  background: #c76f1b;
+  color: #fff;
+}
+
+
+  </style>
+</head>
+<body>
+
+<!-- Navbar Start -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <!-- Brand / Logo -->
+    <a class="navbar-brand" href="#">
+      <i class="bi bi-cup-hot-fill"></i> Coffee Haven
+    </a>
+
+    <!-- Toggler for Mobile -->
+    <button class="navbar-toggler text-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Nav Links -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+        <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="#specials">Specials</a></li>
+        <li class="nav-item"><a class="nav-link" href="#reviews">Reviews</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        
+
+      </ul>
+
+      <!-- Order Button -->
+      <a href="#order" class="btn btn-order">Order Now</a>
+    </div>
+  </div>
+</nav>
+<!-- Navbar End -->
+
+<!-- Hero Section Start -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>Welcome to Coffee Haven</h1>
+    <p>Where every sip tells a story – Freshly brewed coffee & baked delights just for you.</p>
+    <a href="#menu" class="btn btn-coffee">Explore Menu</a>
+  </div>
+</section>
+<!-- Hero Section End -->
+ <!-- ABOUT US SECTION -->
+<section id="about" class="about-section">
+  <div class="overlay">
+    <div class="container text-center text-white py-5">
+      <h2 class="section-title mb-4">Our Story</h2>
+      <p class="lead mx-auto" style="max-width: 700px;">
+        At <strong>ChocoBrew</strong>, every cup tells a story. From carefully sourcing the finest coffee beans
+        to crafting each drink with love, our mission is to create a cozy space where every sip warms your heart.
+        Join us to experience premium coffee, fresh baked treats, and a welcoming atmosphere where memories are brewed.
+      </p>
+    </div>
+  </div>
+</section>
+<section id="menu" class="menu-section py-5 bg-light">
+  <div class="container text-center">
+    <h2 class="section-title mb-3">Our Menu</h2>
+    <p class="text-muted mb-5">Curated classics & seasonal specials — prices indicative.</p>
+    
+    <div class="row g-4">
+
+      <!-- Coffee Item 1 -->
+      <div class="col-md-4">
+        <div class="menu-card card h-100">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80" class="card-img-top menu-img" alt="Espresso">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <h5 class="mb-0">Espresso</h5>
+              <span class="item-tag">Coffee</span>
+            </div>
+            <p class="text-muted small">Bold single or double shot.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <div class="h6 mb-0">₹120</div>
+              <a href="#contact" class="btn btn-sm btn-outline-secondary">Order</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coffee Item 2 -->
+      <div class="col-md-4">
+        <div class="menu-card card h-100">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1200&auto=format&fit=crop" class="card-img-top menu-img" alt="Cappuccino">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <h5 class="mb-0">Cappuccino</h5>
+              <span class="item-tag">Coffee</span>
+            </div>
+            <p class="text-muted small">Espresso, steamed milk & foam.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <div class="h6 mb-0">₹160</div>
+              <a href="#contact" class="btn btn-sm btn-outline-secondary">Order</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chai Item -->
+      <div class="col-md-4">
+        <div class="menu-card card h-100">
+          <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=1200&auto=format&fit=crop" class="card-img-top menu-img" alt="Masala Chai">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <h5 class="mb-0">Masala Chai</h5>
+              <span class="item-tag">Chai</span>
+            </div>
+            <p class="text-muted small">Cardamom, ginger & warm spices.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <div class="h6 mb-0">₹85</div>
+              <a href="#contact" class="btn btn-sm btn-outline-secondary">Order</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bakery Item -->
+      <div class="col-md-4">
+        <div class="menu-card card h-100">
+          <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?q=80&w=1200&auto=format&fit=crop" class="card-img-top menu-img" alt="Butter Croissant">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <h5 class="mb-0">Butter Croissant</h5>
+              <span class="item-tag">Snack</span>
+            </div>
+            <p class="text-muted small">Buttery & flaky — baked daily.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <div class="h6 mb-0">₹120</div>
+              <a href="#contact" class="btn btn-sm btn-outline-secondary">Order</a>
+            </div>
+          </div>
+        </div>
+      </div>
+  
+      <!-- Chai Item 2 -->
+      <div class="col-md-4">
+        <div class="menu-card card h-100">
+          <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?q=80&w=1200&auto=format&fit=crop" class="card-img-top menu-img" alt="Ginger Chai">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <h5 class="mb-0">Ginger Chai</h5>
+              <span class="item-tag">Chai</span>
+            </div>
+            <p class="text-muted small">Spicy ginger tea for warmth.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <div class="h6 mb-0">₹90</div>
+              <a href="#contact" class="btn btn-sm btn-outline-secondary">Order</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    
+</div>
+
+
+      <!-- More items can be added similarly -->
+
+
+</section>
+<!-- GALLERY SECTION -->
+<section id="gallery" class="py-5">
+  <div class="container">
+    <h2 class="section-title text-center">Gallery</h2>
+    <div class="divider"></div>
+    <p class="text-center text-muted mb-5">Moments from our café — cozy corners, coffee shots & bakery delights.</p>
+
+    <div class="gallery-grid">
+      <!-- Coffee Shots -->
+      <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=1200&auto=format&fit=crop" alt="Coffee Cup 1">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1200&auto=format&fit=crop" alt="Coffee Cup 2">
+      <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=1200&auto=format&fit=crop" alt="Coffee Cup 3">
+    
+      <img src="https://images.unsplash.com/photo-1444418776041-9c7e33cc5a9c?q=80&w=1200&auto=format&fit=crop" alt="Cafe Corner 2">
+      <img src="D:\HTMLWORLD\Eco-Save\images\cardaman.jpg" alt="Bakery Item 1">
+      <img src="https://images.unsplash.com/photo-1509440159598-23c84bf00b1b?q=80&w=1200&auto=format&fit=crop" alt="Bakery Item 2">
+      <img src="" alt="Coffee Beans">
+      
+      <!-- More Images -->
+    
+    </div>
+    </div>
+    </section>
+   
+<!-- SPECIALS SECTION -->
+<section id="specials" class="py-5" style="background: #f9f3ef;">
+  <div class="container">
+    <h2 class="section-title text-center">Today's Specials</h2>
+    <div class="divider"></div>
+    <p class="text-center text-muted mb-5">Our chef's curated highlights — must-try flavors for the day!</p>
+
+    <div class="row g-4">
+
+      <!-- Special 1 -->
+      <div class="col-md-4">
+        <div class="card menu-card h-100 shadow-sm">
+      <img class="menu-img" src="images/pumpkin.jpg" alt="Pumpkin Spice Latte">
+
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <h5 class="mb-0">Pumpkin Spice Latte</h5>
+              <span class="item-tag">Coffee</span>
+            </div>
+            <p class="muted small">Warm spices with espresso & steamed milk.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <div class="h6 mb-0">₹180</div>
+              <a class="btn btn-sm btn-outline-secondary" href="#contact">Order</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Special 2 -->
+      <div class="col-md-4">
+        <div class="card menu-card h-100 shadow-sm">
+          <img class="menu-img" src="images/coffe1.jpg" alt="Choco coffe">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <h5 class="mb-0">Choco Hazelnut coffe</h5>
+              <span class="item-tag">coffe</span>
+            </div>
+            <p class="muted small">A sweet twist on traditional masala chai.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <div class="h6 mb-0">₹150</div>
+              <a class="btn btn-sm btn-outline-secondary" href="#contact">Order</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Special 3 -->
+      <div class="col-md-4">
+        <div class="card menu-card h-100 shadow-sm">
+          <img class="menu-img" src="images/almond.png" alt="Almond Croissant">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <h5 class="mb-0">Almond Croissant</h5>
+              <span class="item-tag">Snack</span>
+            </div>
+            <p class="muted small">Flaky pastry with almond filling — baked fresh daily.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <div class="h6 mb-0">₹130</div>
+              <a class="btn btn-sm btn-outline-secondary" href="#contact">Order</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Special 4 -->
+      <div class="col-md-4">
+        <div class="card menu-card h-100 shadow-sm">
+          <img class="menu-img" src="images/caremal.png" alt="Caramel Macchiato">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <h5 class="mb-0">Caramel Macchiato</h5>
+              <span class="item-tag">Coffee</span>
+            </div>
+            <p class="muted small">Espresso with steamed milk & caramel drizzle.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <div class="h6 mb-0">₹170</div>
+              <a class="btn btn-sm btn-outline-secondary" href="#contact">Order</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Special 5 -->
+      <div class="col-md-4">
+        <div class="card menu-card h-100 shadow-sm">
+          <img class="menu-img" src="images/MATCHAlATTE.JPG" alt="Matcha Latte">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <h5 class="mb-0">Matcha Latte</h5>
+              <span class="item-tag">Tea</span>
+            </div>
+            <p class="muted small">Smooth green tea latte with almond milk.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <div class="h6 mb-0">₹160</div>
+              <a class="btn btn-sm btn-outline-secondary" href="#contact">Order</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div> <!-- row -->
+  </div>
+</section>
+
+
+       <!-- REVIEWS / TESTIMONIALS -->
+<section id="reviews" class="py-5" style="background:#f9f3ef;">
+  <div class="container">
+    <h2 class="section-title text-center mb-4">What Our Customers Say</h2>
+    <div class="divider mx-auto mb-4"></div>
+    <p class="text-center muted mb-5">Warm words from our lovely coffee & chai lovers!</p>
+
+    <div class="reviews-scroll">
+      <!-- Review 1 -->
+      <div class="review-card">
+        <p>“The espresso was bold and rich. Cozy ambiance makes it perfect for work or relax.”</p>
+        <strong>— Rohan M.</strong>
+      </div>
+      <!-- Review 2 -->
+      <div class="review-card">
+        <p>“Masala chai here feels like home. Friendly staff and amazing pastries!”</p>
+        <strong>— Sneha P.</strong>
+      </div>
+      <!-- Review 3 -->
+      <div class="review-card">
+        <p>“Cold brew is perfect. I come here every weekend with friends. Highly recommended!”</p>
+        <strong>— Asha K.</strong>
+      </div>
+      <!-- Review 4 -->
+      <div class="review-card">
+        <p>“Cafe latte is smooth & perfect. Love the cozy vibes here!”</p>
+        <strong>— Arjun S.</strong>
+      </div>
+      <!-- Review 5 -->
+      <div class="review-card">
+        <p>“Butter croissant is heavenly. Coffee + pastry combo is unmatched!”</p>
+        <strong>— Priya L.</strong>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Online Order Section -->
+<section id="order" class="py-5 bg-light">
+  <!-- ... order section HTML code ... -->
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact" class="py-5" style="background: url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <div class="contact-card p-4">
+          <h2 class="text-center mb-4">Get in Touch</h2>
+          <p class="text-center muted mb-4">Have questions or want to reserve a table? Drop us a message!</p>
+          <form>
+            <div class="mb-3">
+              <label for="name" class="form-label fw-bold">Name</label>
+              <input type="text" class="form-control rounded-pill" id="name" placeholder="Enter your name">
+            </div>
+            <div class="mb-3">
+              <label for="email" class="form-label fw-bold">Email</label>
+              <input type="email" class="form-control rounded-pill" id="email" placeholder="Enter your email">
+            </div>
+            <div class="mb-3">
+              <label for="message" class="form-label fw-bold">Message</label>
+              <textarea class="form-control" id="message" rows="4" placeholder="Write your message" style="border-radius:15px;"></textarea>
+            </div>
+            <div class="d-grid">
+              <button type="submit" class="btn btn-lg fw-bold text-white">Send Message</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
